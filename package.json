@@ -191,7 +191,30 @@
             "remove_vars": true,
             "id": "var_",
             "css": "col-md-12"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -269,7 +292,30 @@
             "remove_vars": true,
             "id": "result",
             "css": "col-md-6"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -347,7 +393,30 @@
             "remove_vars": true,
             "id": "result",
             "css": "col-md-6"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -471,7 +540,30 @@
             "remove_vars": true,
             "id": "result",
             "css": "col-md-6"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -578,7 +670,30 @@
           },
             "id": "save_",
             "css": "col-md-12"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -673,7 +788,30 @@
             "remove_vars": true,
             "id": "result_",
             "css": "col-md-4"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -750,7 +888,30 @@
             },
             "id": "extradata",
             "css": "col-md-6"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -844,7 +1005,30 @@
             "remove_vars": true,
             "id": "res",
             "css": "col-md-6"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",
@@ -1028,7 +1212,30 @@
                   "remove_vars": true,
                   "id": "result_id",
                   "css": "col-md-6"
-              }
+              },
+                {
+                    "type": "input",
+                    "placeholder": {
+                        "es": "segundos",
+                        "en": "seconds",
+                        "pr": "segundos"
+                    },
+                    "title": {
+                        "es": "Timeout opcional (segundos)",
+                        "en": "Optional timeout (seconds)",
+                        "pr": "Timeout opcional (segundos)"
+                    },
+                    "description": {
+                        "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                        "en": "Optional timeout for each request. Leave blank to use the default values.",
+                        "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                    },
+                    "id": "timeout_opcional",
+                    "css": "col-md-6",
+                    "data_type": "str",
+                    "default": null,
+                    "required": false
+                }
             ]
           },
           "video_youtube": "",
@@ -1136,7 +1343,30 @@
             "remove_vars": true,
             "id": "result",
             "css": "col-md-6"
-          }
+          },
+            {
+                "type": "input",
+                "placeholder": {
+                    "es": "segundos",
+                    "en": "seconds",
+                    "pr": "segundos"
+                },
+                "title": {
+                    "es": "Timeout opcional (segundos)",
+                    "en": "Optional timeout (seconds)",
+                    "pr": "Timeout opcional (segundos)"
+                },
+                "description": {
+                    "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+                    "en": "Optional timeout for each request. Leave blank to use the default values.",
+                    "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+                },
+                "id": "timeout_opcional",
+                "css": "col-md-6",
+                "data_type": "str",
+                "default": null,
+                "required": false
+            }
         ]
       },
       "video_youtube": "",

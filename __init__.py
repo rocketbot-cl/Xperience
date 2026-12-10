@@ -3,8 +3,34 @@ import configparser
 import json
 import platform
 import requests
+
+
+def request(method, url, timeout=None, **kwargs):
+    DEFAULT_CONNECT_TIMEOUT = 30
+    DEFAULT_READ_TIMEOUT = 300
+    GET_READ_TIMEOUT = 60
+    if timeout is None:
+        timeout = GetParams("timeout_opcional")
+    if timeout in (None, ""):
+        timeout = (DEFAULT_CONNECT_TIMEOUT,
+                   GET_READ_TIMEOUT if method.upper() == "GET" else DEFAULT_READ_TIMEOUT)
+    elif isinstance(timeout, str):
+        timeout = float(timeout)
+    if isinstance(timeout, (int, float)):
+        timeout = (timeout, timeout)
+
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Server did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as error:
+        raise Exception(f"Connection error: {error}")
+    
 import traceback
 import os
+import sys
 
 base_path = tmp_global_obj["basepath"]
 cur_path = base_path + 'modules' + os.sep + 'Xperience' + os.sep + 'libs' + os.sep
@@ -55,12 +81,13 @@ if module == 'Login':
 
         if password and username:
             try:
-                orchestrator_service = OrchestatorCommon(server=server_, user=username, password=password, ini_path=path, apikey=api_key)
+                orchestrator_service = OrchestatorCommon(server=server_, user=username, password=password, ini_path=path, apikey=api_key,
+                                                         timeout_opcional=GetParams("timeout_opcional"))
                 if server_ is None:
                         server_ = orchestrator_service.server
                 token = orchestrator_service.get_authorization_token()
                 headers = {'content-type': 'application/x-www-form-urlencoded','Authorization': 'Bearer {token}'.format(token=token)}
-                res = requests.post(server_ + '/api/formData/all',
+                res = request('POST', server_ + '/api/formData/all',
                                     headers=headers, proxies=proxies, verify=verify_form)
                 configFormObject = ConfigObject(token, orchestrator_service.server, orchestrator_service.user, orchestrator_service.password, api_key, proxies=proxies)
                 conx = True
@@ -74,12 +101,13 @@ if module == 'Login':
 
         elif api_key:
                  
-            orchestrator_service = OrchestatorCommon(server=server_, user=username, password=password, ini_path=path, apikey=api_key)
+            orchestrator_service = OrchestatorCommon(server=server_, user=username, password=password, ini_path=path, apikey=api_key,
+                                                     timeout_opcional=GetParams("timeout_opcional"))
             if server_ is None:
                 server_ = orchestrator_service.server
             token = orchestrator_service.get_authorization_token()
             headers = {'content-type': 'application/x-www-form-urlencoded','Authorization': 'Bearer {token}'.format(token=token)}
-            res = requests.post(server_ + '/api/formData/all',
+            res = request('POST', server_ + '/api/formData/all',
                                 headers=headers, proxies=proxies, verify=verify_form)
             configFormObject = ConfigObject(token, orchestrator_service.server, orchestrator_service.user, orchestrator_service.password, api_key, proxies=proxies)
             if res.status_code != 200:
@@ -91,12 +119,13 @@ if module == 'Login':
 
         elif path:
             try:
-                orchestrator_service = OrchestatorCommon(server=server_, user=username, password=password, ini_path=path, apikey=api_key)
+                orchestrator_service = OrchestatorCommon(server=server_, user=username, password=password, ini_path=path, apikey=api_key,
+                                                         timeout_opcional=GetParams("timeout_opcional"))
                 if server_ is None:
                     server_ = orchestrator_service.server
                 token = orchestrator_service.get_authorization_token()
                 headers = {'content-type': 'application/x-www-form-urlencoded','Authorization': 'Bearer {token}'.format(token=token)}
-                res = requests.post(server_ + '/api/formData/all',
+                res = request('POST', server_ + '/api/formData/all',
                                     headers=headers, proxies=proxies, verify=verify_form)
                 configFormObject = ConfigObject(token, orchestrator_service.server, orchestrator_service.user, orchestrator_service.password, api_key, proxies=proxies)
                 conx = True
@@ -116,7 +145,7 @@ if module == 'GetForm':
     var_ = GetParams('result')
 
     try:
-        res = requests.post(configFormObject.server_ + '/api/formData/get/' + token_,
+        res = request('POST', configFormObject.server_ + '/api/formData/get/' + token_,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
         if res.status_code == 200:
             tmp = []
@@ -144,7 +173,7 @@ if module == 'GetFormData':
         if set_:
             set_ = eval(set_)
 
-        res = requests.post(configFormObject.server_ + '/api/formData/getQueue/' + id_ + '/' + token_,
+        res = request('POST', configFormObject.server_ + '/api/formData/getQueue/' + id_ + '/' + token_,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
         if res.status_code == 200:
             result_dict = {}
@@ -199,7 +228,7 @@ if module == 'SetStatus':
         if status_ == 'lock':
             lock = 1
         data = {'status': s, 'locked': lock}
-        res = requests.post(configFormObject.server_ + '/api/formData/setStatus/' + str(id_), data=data,
+        res = request('POST', configFormObject.server_ + '/api/formData/setStatus/' + str(id_), data=data,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
 
         res = res.json()
@@ -238,7 +267,7 @@ if module == "DownloadFile":
 
         os.makedirs(myDirs, exist_ok=True)
 
-        res = requests.post(configFormObject.server_ + '/api/formData/download/' + str(id_), data=data,
+        res = request('POST', configFormObject.server_ + '/api/formData/download/' + str(id_), data=data,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
         if res.status_code == 200:
             with open(save_, 'wb') as ff:
@@ -257,7 +286,7 @@ if module == "setXperience":
 
         data = {'xperience': xperience, 'data': extradata}
 
-        res = requests.post(configFormObject.server_ + '/api/form/extra', data=data,
+        res = request('POST', configFormObject.server_ + '/api/form/extra', data=data,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
 
         if res.status_code != 200:
@@ -281,7 +310,7 @@ if module == "SendFile":
         with open (path, 'rb') as file:
             files = {'document': file}
 
-            r = requests.post(configFormObject.server_ + '/api/form/extraFile', files=files,
+            r = request('POST', configFormObject.server_ + '/api/form/extraFile', files=files,
                             headers={'Authorization': "Bearer " + configFormObject.token}, data=data,
                             proxies=configFormObject.proxies, verify=verify_form)
             
@@ -311,7 +340,7 @@ if module == "SearchInForm":
 
     try:
         result_dict = {}
-        res = requests.post(configFormObject.server_ + '/api/formData/get/' + token_,
+        res = request('POST', configFormObject.server_ + '/api/formData/get/' + token_,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None, verify=verify_form)
         if res.status_code == 200:
             tmp = []
@@ -323,7 +352,7 @@ if module == "SearchInForm":
                     aa = {'id': data['id']}
                     tmp.append(aa)
                     # print("data", data['id'])
-                    form_data = requests.post(configFormObject.server_ + '/api/formData/getQueue/' + str(data['id']) + '/' + token_,
+                    form_data = request('POST', configFormObject.server_ + '/api/formData/getQueue/' + str(data['id']) + '/' + token_,
                                               headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
                     
                     form_data = form_data.json()
@@ -341,7 +370,7 @@ if module == "SearchInForm":
                                         SetVar(attr, value)
                                 if lock_form:
                                     data_lock = {'status': 0, 'locked': 1}
-                                    res = requests.post(configFormObject.server_ + '/api/formData/setStatus/' + str(data['id']), data=data_lock,
+                                    res = request('POST', configFormObject.server_ + '/api/formData/setStatus/' + str(data['id']), data=data_lock,
                                                         headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
                                 break
 
@@ -374,7 +403,7 @@ if module == 'GetQueuesLocked':
     if not token_:
         raise Exception("No token provided")
     try:
-        res = requests.post(configFormObject.server_ + '/api/formData/all',
+        res = request('POST', configFormObject.server_ + '/api/formData/all',
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
         
         if res.status_code == 200:
@@ -402,7 +431,7 @@ if module == 'GetAllQueues':
 
     try:
         data = {"from": from_, "to": to_}
-        queue_res = requests.post(configFormObject.server_ + '/api/formData/all', data=data,
+        queue_res = request('POST', configFormObject.server_ + '/api/formData/all', data=data,
                                 headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies, verify=verify_form)
         print(queue_res.status_code)
         if queue_res.status_code == 200:
